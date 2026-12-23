@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bps_raw
+    schema: raw
+    tables:
+      - name: bps_trade_partner_trade
+      - name: bps_trade_commodity_pv
+      - name: bps_trade_price_indices
+      - name: bps_trade_logistics_geo
+      - name: bps_trade_benchmarks_sitc

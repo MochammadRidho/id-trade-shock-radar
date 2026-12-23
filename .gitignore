@@ -1,0 +1,25 @@
+# Environment & secrets
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local data & warehouse (jangan upload file besar mentah ke Git)
+data/bronze/
+data/silver/
+data/gold/
+data/warehouse/
+*.duckdb
+*.duckdb.wal
+
+# dbt artifacts
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/

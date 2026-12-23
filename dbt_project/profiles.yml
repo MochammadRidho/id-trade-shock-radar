@@ -1,0 +1,7 @@
+id_trade_shock_radar:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('TRADE_DUCKDB_PATH', 'data/warehouse/trade.duckdb') }}"
+      threads: 4

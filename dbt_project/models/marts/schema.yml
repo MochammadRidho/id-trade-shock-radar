@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_date_month
+    columns:
+      - name: period_date
+        data_tests: [unique, not_null]
+
+  - name: dim_partner_country
+    columns:
+      - name: partner_key
+        data_tests: [unique, not_null]
+      - name: partner_name_clean
+        data_tests: [not_null]
+
+  - name: dim_commodity_sector
+    columns:
+      - name: commodity_key
+        data_tests: [unique, not_null]
+
+  - name: fct_partner_trade_monthly
+    columns:
+      - name: trade_key
+        data_tests: [unique, not_null]
+      - name: period_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date_month')
+                field: period_date
+      - name: partner_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_partner_country')
+                field: partner_key
+      - name: flow
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['export', 'import']
+
+  - name: fct_commodity_pv_monthly
+    columns:
+      - name: pv_key
+        data_tests: [unique, not_null]
+      - name: commodity_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity_sector')
+                field: commodity_key
+
+  - name: fct_price_index_hs2
+    columns:
+      - name: idx_key
+        data_tests: [unique, not_null]
+
+  - name: fct_logistics_trade_monthly
+    columns:
+      - name: logistics_key
+        data_tests: [unique, not_null]
+      - name: entity_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['port', 'province']
+
+  - name: mart_hhi_monthly
+    columns:
+      - name: hhi_key
+        data_tests: [unique, not_null]
+      - name: hhi_risk_tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Diversified', 'Moderate', 'High Concentration']
+
+  - name: mart_reconciliation_monthly
+    columns:
+      - name: recon_key
+        data_tests: [unique, not_null]
