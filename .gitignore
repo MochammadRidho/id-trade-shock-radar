@@ -23,3 +23,6 @@ dbt_project/dbt_packages/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Power BI drafts
+powerbi/

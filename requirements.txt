@@ -7,3 +7,4 @@ statsmodels>=0.14
 pytest>=8.0
 ruff>=0.5
 dbt-duckdb>=1.8,<2.0openpyxl>=3.1,<4.0
+matplotlib>=3.11.2
